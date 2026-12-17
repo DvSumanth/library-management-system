@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Library Management System</h1>
+
+        <nav>
+            <button onclick="showPage('dashboard')">Dashboard</button>
+            <button onclick="showPage('books')">Books</button>
+            <button onclick="showPage('members')">Members</button>
+            <button onclick="showPage('borrowings')">Borrowings</button>
+            <button onclick="showPage('returns')">Returns</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+            <h2>Dashboard</h2>
+
+            <div class="container">
+                <div class="card">
+                    <h3>Total Books</h3>
+                    <p id="booksCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Members</h3>
+                    <p id="membersCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Active Borrowings</h3>
+                    <p id="borrowingsCount">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKS -->
+        <section id="books" class="page" style="display:none;">
+            <h2>Book Management</h2>
+
+            <h3>Add Book</h3>
+
+            <form id="bookForm">
+                <input type="number" id="bookId" placeholder="Book ID" required>
+                <input type="text" id="bookTitle" placeholder="Book Title" required>
+                <input type="text" id="bookAuthor" placeholder="Author" required>
+                <input type="text" id="bookISBN" placeholder="ISBN" required>
+                <input type="number" id="totalCopies" placeholder="Total Copies" min="1" required>
+                <button type="submit">Add Book</button>
+            </form>
+
+            <h3>Search Books</h3>
+            <input type="text" id="bookSearch" placeholder="Search by title or author">
+            <button onclick="searchBooks()">Search</button>
+            <button onclick="loadBooks()">Show All</button>
+
+            <h3>Book Inventory</h3>
+            <div id="bookList"></div>
+        </section>
+
+        <!-- MEMBERS -->
+        <section id="members" class="page" style="display:none;">
+            <h2>Member Management</h2>
+
+            <h3>Register Member</h3>
+
+            <form id="memberForm">
+                <input type="number" id="memberId" placeholder="Member ID" required>
+                <input type="text" id="memberName" placeholder="Member Name" required>
+                <input type="email" id="memberEmail" placeholder="Email" required>
+                <button type="submit">Register Member</button>
+            </form>
+
+            <h3>Member List</h3>
+            <div id="memberList"></div>
+        </section>
+
+        <!-- BORROWINGS -->
+        <section id="borrowings" class="page" style="display:none;">
+            <h2>Borrow Books</h2>
+
+            <form id="borrowForm">
+                <input type="number" id="borrowBookId" placeholder="Book ID" required>
+                <input type="number" id="borrowMemberId" placeholder="Member ID" required>
+                <button type="submit">Borrow Book</button>
+            </form>
+
+            <h3>Active Borrowings</h3>
+            <input type="number" id="activeMemberId" placeholder="Enter Member ID">
+            <button onclick="loadActiveBorrowings()">View Active Borrowings</button>
+            <div id="activeBorrowingList"></div>
+        </section>
+
+        <!-- RETURNS -->
+        <section id="returns" class="page" style="display:none;">
+            <h2>Return Books</h2>
+
+            <form id="returnForm">
+                <input type="number" id="returnBorrowingId" placeholder="Borrowing ID" required>
+                <button type="submit">Return Book</button>
+            </form>
+
+            <h3>Member Borrowing History</h3>
+            <input type="number" id="historyMemberId" placeholder="Enter Member ID">
+            <button onclick="loadBorrowingHistory()">View History</button>
+            <div id="historyList"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
